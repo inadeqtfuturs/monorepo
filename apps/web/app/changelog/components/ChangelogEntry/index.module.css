@@ -10,6 +10,10 @@
   }
 }
 
+.detail {
+  margin-left: var(--space-4);
+}
+
 .changelogSummary {
   list-style: none;
   display: flex;

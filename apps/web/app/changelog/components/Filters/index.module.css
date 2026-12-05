@@ -1,0 +1,6 @@
+.fieldSet {
+  all: unset;
+  label {
+    color: var(--text);
+  }
+}

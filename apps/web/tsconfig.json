@@ -9,7 +9,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "@content": ["./content.config.tsx"]
-    }
+    },
+    "lib": ["es2023"]
   },
   "include": [
     "next-env.d.ts",

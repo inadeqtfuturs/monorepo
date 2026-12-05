@@ -43,11 +43,11 @@ section.mdx {
 
   ol,
   ul {
-    padding-left: var(--space-8);
+    padding-left: var(--space-4);
 
     ol,
     ul {
-      padding-left: var(--space-8);
+      padding-left: var(--space-4);
     }
   }
 
