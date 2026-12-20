@@ -94,7 +94,7 @@ i don't know what to make of this, and maybe it's too myopic to be useful. and i
 [^7]: this isn't [ducks, newburyport](https://en.wikipedia.org/wiki/Ducks,_Newburyport).
 [^8]: relation is the smallest unit of measure. without you, i am no one. read your levinas and come back to this. we owe everything to each other. read glissant. we are conconstituted by each other and can do nothing without the other. and the other is not just the human, but the animal, the plant, and the more than these things that we are coconstituted by.
 [^9]: it's not nothing. what did you want to happen with it? that's a reader issue.
-[^10]: please just go read about hauntology, but, also, parenthetically: is *hol* the derrida novel?
+[^10]: please just go read about hauntology, but, also, parenthetically: is *hol* *the* derrida novel?
 [^11]: the word again, but hopefully it's clear what i'm joking at claiming to be a good/adherant anything.
 [^12]: 'There is no need to fear or hope, but only to look for new weapons' (deleuze, 'Postscript on the Societies of Control').
 [^13]: 'I believe in the world and want to be in it. I want to be in it all the way to the end of it because I believe in another world in the world and I want to be in that' (moten, *the undercommons*).

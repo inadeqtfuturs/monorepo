@@ -1,0 +1,27 @@
+.fieldSet {
+  all: unset;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.checkbox {
+  all: unset;
+  border: 1px solid var(--text);
+  color: var(--text);
+  padding: var(--space-0-half) var(--space-2);
+  border-radius: var(--space-1);
+  font-size: var(--font-size-sm);
+  input {
+    all: unset;
+  }
+
+  transition: background 0.3s;
+  &:hover {
+    cursor: pointer;
+    background: color-mix(in srgb, var(--text), transparent 93%);
+  }
+}
+
+.checkbox[data-checked="true"] {
+  background: color-mix(in srgb, var(--text), transparent 85%);
+}

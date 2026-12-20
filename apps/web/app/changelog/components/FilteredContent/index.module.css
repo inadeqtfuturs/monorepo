@@ -1,0 +1,5 @@
+section.filteredSection {
+  &[hidden] {
+    display: none;
+  }
+}
