@@ -23,6 +23,7 @@ async function FilteredContent({
   return (
     <section
       hidden
+      data-type={title}
       className={`mdx ${styles.filteredSection} ${title}-section hidden`}
     >
       <Content />

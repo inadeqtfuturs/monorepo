@@ -8,21 +8,18 @@ import generateStructuredData, {
   HEADERS,
 } from './utils/generateStructuredData';
 
-const mapCallback = (x: string, year?: string) =>
-  `${x} - <span className="year-tag-${year}">${year}</span>`;
+// const mapCallback = (x: string, year?: string) => [x, year];
 
 async function Changelog() {
   const changelogEntries = await getChangelogEntries();
 
-  // get headings per year?
-
-  const structuredEntries = changelogEntries
+  const initEntries = changelogEntries
     .map((x) => ({
       content: generateStructuredData(x.content),
-      year: x.frontmatter.title.split(' - ')[0],
+      year: x.frontmatter.title.split(' - ')[0] as string,
       month: x.frontmatter.title.split(' - ')[1],
     }))
-    .reduce<Record<string, string[]>>(
+    .reduce<Record<string, Record<string, string[]>>>(
       (a, c) => {
         const { content, year } = c;
         const {
@@ -31,25 +28,48 @@ async function Changelog() {
           listened: initListened,
           worked: initWorkedOn,
         } = content;
-        const read = initRead?.map((x) => mapCallback(x, year)) || [];
-        const watched = initWatched?.map((x) => mapCallback(x, year)) || [];
-        const listened = initListened?.map((x) => mapCallback(x, year)) || [];
-        const worked = initWorkedOn?.map((x) => mapCallback(x, year)) || [];
 
-        a.read = [...(a.read || []), ...read];
-        a.watched = [...(a.watched || []), ...watched];
-        a.listened = [...(a.listened || []), ...listened];
-        a.worked = [...(a.worked || []), ...worked];
+        a.read = {
+          ...a.read,
+          [year]: [...(a.read?.[year] || []), ...(initRead || [])],
+        };
+        a.watched = {
+          ...a.watched,
+          [year]: [...(a.watched?.[year] || []), ...(initWatched || [])],
+        };
+        a.listened = {
+          ...a.listened,
+          [year]: [...(a.listened?.[year] || []), ...(initListened || [])],
+        };
+        a.worked = {
+          ...a.worked,
+          [year]: [...(a.worked?.[year] || []), ...(initWorkedOn || [])],
+        };
 
         return a;
       },
-      HEADERS.reduce<Record<string, string[]>>((acc, curr) => {
-        acc[curr.key] = [];
+      HEADERS.reduce<Record<string, Record<string, string[]>>>((acc, curr) => {
+        acc[curr.key] = {};
         return acc;
       }, {}),
     );
 
-  console.log('@--. structuredEntries', structuredEntries);
+  const structuredEntries = Object.entries(initEntries).reduce(
+    (a, [type, entries]) => {
+      const entriesByYear = Object.entries(entries).reduce<string[]>(
+        (acc, [year, e]) => {
+          return [`### ${year}`, ...e.toReversed(), ...acc];
+        },
+        [],
+      );
+      a[type] = entriesByYear;
+      return a;
+    },
+    HEADERS.reduce<Record<string, string[]>>((acc, curr) => {
+      acc[curr.key] = [];
+      return acc;
+    }, {}),
+  );
 
   return (
     <main className='changelog'>
@@ -60,7 +80,7 @@ async function Changelog() {
       </div>
       {Object.entries(structuredEntries).map(([title, entry]) => (
         <FilteredContent
-          entry={[...new Set(entry)].reverse().join('\n')}
+          entry={[...new Set(entry)].join('\n')}
           title={title}
           key={`filtered-${title}`}
         />

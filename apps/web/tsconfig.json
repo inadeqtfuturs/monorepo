@@ -10,7 +10,7 @@
       "@/*": ["./src/*"],
       "@content": ["./content.config.tsx"]
     },
-    "lib": ["es2023"]
+    "lib": ["es2023", "dom"]
   },
   "include": [
     "next-env.d.ts",
